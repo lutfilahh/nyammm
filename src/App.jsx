@@ -4,6 +4,7 @@ import Beranda from "./Beranda";
 import Research from "./Research";
 import Hmw from "./Hmw";
 import Concepts from "./Concepts";
+import Prototype from "./Prototype";
 
 // Menambah halaman baru = cukup ubah SATU baris di daftar ini.
 // - Component kosong  : halaman masih berupa placeholder
@@ -13,7 +14,7 @@ const SECTIONS = [
   { id: "research", label: "Research", Component: Research },
   { id: "hmw", label: "How Might You", Component: Hmw, inMenu: false },
   { id: "concepts", label: "Concepts", Component: Concepts },
-  { id: "prototype", label: "Prototype" },
+  { id: "prototype", label: "Prototype", Component: Prototype },
   { id: "test", label: "Test" },
   { id: "creator", label: "Creator" },
 ];
