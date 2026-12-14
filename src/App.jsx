@@ -5,18 +5,15 @@ import Research from "./Research";
 import Hmw from "./Hmw";
 import Concepts from "./Concepts";
 import Prototype from "./Prototype";
+import Test from "./Test";
 
-// Menambah halaman baru = cukup ubah SATU baris di daftar ini.
-// - Component kosong  : halaman masih berupa placeholder
-// - inMenu: false     : tampil di halaman, tapi tidak ada di navbar
 const SECTIONS = [
   { id: "beranda", label: "Beranda", Component: Beranda },
   { id: "research", label: "Research", Component: Research },
   { id: "hmw", label: "How Might You", Component: Hmw, inMenu: false },
   { id: "concepts", label: "Concepts", Component: Concepts },
   { id: "prototype", label: "Prototype", Component: Prototype },
-  { id: "test", label: "Test" },
-  { id: "creator", label: "Creator" },
+  { id: "test", label: "Test", Component: Test },
 ];
 
 const MENU = SECTIONS.filter((s) => s.inMenu !== false).map((s) => [s.id, s.label]);
