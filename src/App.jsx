@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import Research from "./Research";
+import Hmw from "./Hmw";
 
 const NAMA = "Nyammm";
 
@@ -24,8 +26,8 @@ const GOALS = [
 
 const MENU = [
   ["beranda", "Beranda"],
-  ["empathize", "Empathize"],
-  ["ideate", "Ideate"],
+  ["research", "Research"],
+  ["concepts", "Concepts"],
   ["prototype", "Prototype"],
   ["test", "Test"],
   ["creator", "Creator"],
@@ -49,17 +51,17 @@ function Icon({ name, className = "h-5 w-5" }) {
 
 // Komponen Mockup HP untuk Prototype
 function PhoneMockup({ src, index, className = "" }) {
-  const [setErr] = useState(false);
+  const [, setErr] = useState(false);
 
   return (
     <div className={`relative overflow-hidden rounded-[34px] border-[6px] border-n-800 bg-white shadow-2xl ${className}`}>
       <div className="aspect-[9/19.5] w-full bg-p-100/50">
         <img
-            src={`/images/${src}`}
-            alt={`Tampilan aplikasi ${index + 1}`}
-            onError={() => setErr(true)}
-            className="h-full w-full object-cover"
-          />
+          src={`/images/${src}`}
+          alt={`Tampilan aplikasi ${index + 1}`}
+          onError={() => setErr(true)}
+          className="h-full w-full object-cover"
+        />
       </div>
     </div>
   );
@@ -86,8 +88,7 @@ export default function App() {
       {/* ===== HEADER ===== */}
       <header className="fixed inset-x-0 top-4 z-40 px-4 md:px-10">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full bg-white/90 px-4 shadow-lg shadow-a-800/5 ring-1 ring-n-300 backdrop-blur-md">
-          <a href="#beranda" className="flex items-center gap-2 pl-2">
-            {/* Menggunakan logo.svg jika tersedia, atau fallback teks Nyammm bergaya sticker */}
+          <a href="#beranda" className="flex items-center gap-2 pl-5">
             <img
               src="/logo.svg"
               alt={NAMA}
@@ -105,7 +106,7 @@ export default function App() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-7 md:flex">
+          <ul className="hidden items-center gap-7 pr-5 md:flex">
             {MENU.map(([id, label]) => (
               <li key={id}>
                 <a
@@ -121,13 +122,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-
-          <a
-            href="#creator"
-            className="hidden rounded-full bg-p-500 px-6 py-2.5 text-sm font-bold text-a-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-p-300 md:inline-block"
-          >
-            Contact Me
-          </a>
 
           <button
             onClick={() => setOpen(!open)}
@@ -153,15 +147,6 @@ export default function App() {
                 </a>
               </li>
             ))}
-            <li className="p-1 pt-2">
-              <a
-                href="#creator"
-                onClick={() => setOpen(false)}
-                className="block rounded-full bg-p-500 py-3 text-center font-bold text-a-800"
-              >
-                Contact Me
-              </a>
-            </li>
           </ul>
         )}
       </header>
@@ -175,7 +160,6 @@ export default function App() {
             background: "linear-gradient(180deg, #FFF8DC 0%, #FFF0B3 65%, #FFFFFF 100%)",
           }}
         >
-          {/* Dekorasi lingkaran lembut di background */}
           <div className="pointer-events-none absolute -left-20 top-24 h-72 w-72 rounded-full bg-p-300/30 blur-3xl" />
           <div className="pointer-events-none absolute -right-20 top-40 h-80 w-80 rounded-full bg-a-500/15 blur-3xl" />
 
@@ -205,7 +189,7 @@ export default function App() {
                   Coba Prototype 🚀
                 </a>
                 <a
-                  href="#empathize"
+                  href="#research"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-heading text-sm font-bold text-a-800 shadow-sm ring-1 ring-a-800/15 transition hover:-translate-y-0.5 hover:bg-p-100/50"
                 >
                   Lihat Proses Desain 🎨
@@ -215,7 +199,6 @@ export default function App() {
 
             {/* Kolom Kanan: Badge Info + 2 Mockup HP */}
             <div className="relative flex flex-col items-center lg:col-span-6">
-              {/* Badge Timeline & Tools melayang */}
               <div className="mb-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border-2 border-dashed border-a-800/30 bg-p-100/90 px-5 py-2 text-xs font-bold text-a-800 shadow-sm sm:text-sm lg:self-end">
                 {INFO.map((item, idx) => (
                   <span key={item.label} className="inline-flex items-center gap-1.5">
@@ -226,16 +209,12 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Dua HP bersandingan */}
               <div className="relative flex items-center justify-center">
-                {/* HP Utama (Depan) */}
                 <PhoneMockup
                   src={HERO_SCREENS[0]}
                   index={0}
                   className="z-20 w-52 sm:w-50"
                 />
-
-                {/* HP Kedua (Agak miring di belakang kanan) */}
                 <PhoneMockup
                   src={HERO_SCREENS[1]}
                   index={1}
@@ -249,7 +228,6 @@ export default function App() {
         {/* ===== BERANDA 2 ===== */}
         <section className="bg-white px-5 py-24 md:px-10">
           <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-12">
-            {/* Kolom Kiri: Teks & Sticky Notes Pain Points */}
             <div className="lg:col-span-7">
               <h2 className="font-heading text-4xl font-black text-a-500 md:text-5xl">
                 Why <span className="text-a-800">Nyammm?</span>
@@ -258,14 +236,12 @@ export default function App() {
                 Aplikasi pesan makan seharusnya mempermudah, bukan menambah beban pikiran. Lewat sesi wawancara dan observasi bersama tiga pengguna, kami menemukan tiga hambatan utama yang merusak pengalaman mereka:
               </p>
 
-              {/* Kartu Sticky Notes */}
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
                 {PAIN_POINTS.map((item) => (
                   <div
                     key={item.text}
                     className={`relative rounded-2xl ${item.bg} ${item.rotate} p-5 shadow-md transition hover:rotate-0 hover:scale-105`}
                   >
-                    {/* Efek selotip kecil di atas sticky note */}
                     <div className="mx-auto -mt-7 mb-3 h-3 w-12 rounded-sm bg-white/70 shadow-xs" />
                     <p className="text-center font-heading text-base font-bold leading-snug text-a-800">
                       {item.text} <span className="ml-1">{item.emoji}</span>
@@ -279,7 +255,6 @@ export default function App() {
               </p>
             </div>
 
-            {/* Kolom Kanan: Nota Design Goals */}
             <div className="mx-auto w-full max-w-md lg:col-span-5 lg:rotate-2">
               <div className="rounded-t-2xl border-x border-t border-a-800/10 bg-p-100/70 px-7 pt-8 text-n-800 shadow-xl shadow-a-800/10">
                 <div className="text-center">
@@ -310,7 +285,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Tepi nota bergerigi */}
               <div
                 className="h-3.5 bg-repeat-x drop-shadow-sm"
                 style={{
@@ -322,8 +296,11 @@ export default function App() {
           </div>
         </section>
 
+        <Research/>
+        <Hmw/>
+
         {/* ===== BAGIAN SEMENTARA (diisi di tahap berikutnya) ===== */}
-        {MENU.slice(1).map(([id, label], i) => (
+        {MENU.slice(2).map(([id, label], i) => (
           <section
             key={id}
             id={id}
