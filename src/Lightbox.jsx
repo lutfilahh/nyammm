@@ -12,7 +12,7 @@ export default function Lightbox({ src, alt, onClose }) {
       >
         Buka ukuran penuh ↗
       </a>
-      <img src={src} alt={alt} className="mx-auto mt-10 max-w-none rounded-lg bg-white md:max-w-full" style={{ width: "min(1600px, 180%)" }} />
+      <img src={src} alt={alt} className="mx-auto mt-10 max-w-none rounded-lg bg-n-800 md:max-w-full" style={{ width: "min(1600px, 180%)" }} />
     </div>
   );
 }

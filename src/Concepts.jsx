@@ -77,7 +77,7 @@ export default function Concepts() {
             </a>
           </div>
 
-          <div key={l.id} className="overflow-hidden rounded-2xl bg-n-100 ring-1 ring-n-300">
+          <div key={l.id} className="overflow-hidden rounded-2xl bg-n-800 ring-1 ring-n-300">
             {l.nodeId ? (
               <iframe title={l.judul} src={`${EMBED_URL}?node-id=${l.nodeId}&embed-host=nyammm`} allowFullScreen className="h-[60vh] min-h-[360px] w-full" />
             ) : gagal[l.id] ? (
