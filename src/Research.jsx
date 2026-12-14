@@ -1,6 +1,6 @@
 import { useState } from "react";
+import Lightbox from "./Lightbox";
 
-/* ====== EDIT BAGIAN INI SAJA ====== */
 const NARASUMBER = [
   { nama: "Fabio Giantlocca", info: "23 tahun, pegawai warung soto", warna: "#a5d8ff",
     butuh: "Makanan cepat dan hemat, terutama saat ada diskon atau voucher.",
@@ -112,12 +112,7 @@ export default function Research() {
         </div>
       </div>
 
-      {/* Zoom */}
-      {zoom && (
-        <div onClick={() => setZoom(false)} className="fixed inset-0 z-50 cursor-zoom-out overflow-auto bg-black/85 p-4">
-          <img src={url} alt={h.label} className="mx-auto max-w-none rounded-lg bg-white md:max-w-full" style={{ width: "min(1600px, 180%)" }} />
-        </div>
-      )}
+      <Lightbox src={zoom ? url : null} alt={h.label} onClose={() => setZoom(false)} />
     </section>
   );
 }
